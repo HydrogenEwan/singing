@@ -1,0 +1,44 @@
+#!/bin/bash
+# Start the singing warmup and open it in the browser.
+# Stop it with Ctrl+C.
+
+set -euo pipefail
+
+cd "$(dirname "$0")"
+
+if ! command -v python3 >/dev/null 2>&1; then
+  echo "python3 is required to start the warmup."
+  exit 1
+fi
+
+port=8787
+while lsof -nP -iTCP:"$port" -sTCP:LISTEN >/dev/null 2>&1; do
+  port=$((port + 1))
+done
+
+url="http://127.0.0.1:${port}/practice/"
+server_pid=""
+
+cleanup() {
+  if [[ -n "$server_pid" ]]; then
+    kill "$server_pid" 2>/dev/null || true
+  fi
+}
+trap cleanup EXIT INT TERM
+
+python3 -m http.server "$port" >/dev/null 2>&1 &
+server_pid=$!
+
+for _ in 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20; do
+  if curl -sf -o /dev/null "$url"; then
+    open "$url"
+    echo "Warmup is at $url"
+    echo "Press Ctrl+C to stop."
+    wait "$server_pid"
+    exit 0
+  fi
+  sleep 0.1
+done
+
+echo "The warmup did not start."
+exit 1

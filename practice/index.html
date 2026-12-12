@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Singing warmup</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="top">
+        <div>
+          <p class="eyebrow">Singing warmup</p>
+          <h1>The piano leads. You sing.</h1>
+        </div>
+        <div class="timer" id="timer" aria-live="polite">
+          <span id="timer-readout">0:00</span>
+          <span id="timer-note">10–30 min</span>
+        </div>
+      </header>
+
+      <p class="reminders">Tongue relaxed. Jaw relaxed. Sing on the vowel, not on the note name.</p>
+
+      <section class="exercises" id="exercises" aria-label="Exercises"></section>
+
+      <section class="stage" aria-live="polite">
+        <p class="stage-kicker" id="stage-kicker">Ready</p>
+        <p class="vowel" id="vowel-display">na</p>
+        <p class="pitch" id="pitch-display">—</p>
+        <ol class="phrase" id="phrase"></ol>
+      </section>
+
+      <section class="piano-wrap" aria-label="Piano">
+        <div class="piano" id="piano"></div>
+      </section>
+
+      <section class="controls">
+        <div class="transport">
+          <button type="button" class="primary" id="play">Play with piano</button>
+          <button type="button" id="answer">Piano, then you</button>
+          <button type="button" id="stop" disabled>Stop</button>
+        </div>
+
+        <label class="field">
+          <span>Syllable</span>
+          <select id="vowel">
+            <option value="na">na</option>
+            <option value="nah">nah</option>
+            <option value="oo">oo</option>
+            <option value="ah">ah</option>
+            <option value="eh">eh</option>
+            <option value="ee">ee</option>
+            <option value="oh">oh</option>
+          </select>
+        </label>
+
+        <label class="field grow">
+          <span>Tempo <strong id="tempo-readout">60</strong></span>
+          <input id="tempo" type="range" min="40" max="96" step="1" value="60" />
+        </label>
+
+        <div class="field key-field">
+          <span>Key of <strong id="key-name">C</strong></span>
+          <div class="stepper">
+            <button type="button" id="key-down" aria-label="Lower by a semitone">−</button>
+            <button type="button" id="key-up" aria-label="Raise by a semitone">+</button>
+          </div>
+        </div>
+
+        <label class="check">
+          <input id="climb" type="checkbox" checked />
+          <span>Climb a semitone each pass, then come back down</span>
+        </label>
+      </section>
+
+      <footer class="refs">
+        <span>From your warmup</span>
+        <a href="https://courses.lumenlearning.com/atd-monroecc-voiceclass/chapter/basics-of-singing-2-warmups-and-practice-technique/">Voice class patterns</a>
+        <a href="https://www.youtube.com/watch?v=3UL3aQpTh_U&list=PLaWjWxiTysDA9jyzihVRZ1THbOtJsYzWm&index=2">General</a>
+        <a href="https://www.youtube.com/watch?v=pfawOn6yFa8">Tongue</a>
+        <a href="https://creativecommons.org/licenses/by/3.0/" title="Salamander Grand Piano by Alexander Holm">Salamander piano</a>
+      </footer>
+    </main>
+    <script src="app.js"></script>
+  </body>
+</html>
